@@ -2,7 +2,7 @@
 
 This project combines customer value, behavioural segmentation and product-design analysis to identify a target segment and evaluate the attributes of a proposed coffee product.
 
-The project combines RFM analysis, clustering, prospect classification, conjoint analysis, preference simulation and PCA. Together, these methods connect customer value, segment choice, product attributes and competitive positioning.
+The public R implementation contains RFM analysis, four-cluster segmentation, conjoint-style regression and PCA using synthetic data. Prospect classification and preference-share simulation belong to the broader academic description, but are not implemented in the published script.
 
 ## Commercial problem
 
@@ -10,7 +10,7 @@ A retail product decision has several layers: identify the customers worth servi
 
 ## What I built
 
-I created customer-level recency, frequency and monetary measures, compared a four-cluster behavioural solution, interpreted the target segment, estimated conjoint part-worths and attribute importance, simulated concept preference and used PCA to map competitive positioning. The workflow exports the customer and product decision tables behind each recommendation.
+The public workflow creates customer-level recency, frequency and monetary measures, fits a four-cluster solution, estimates conjoint part-worths and attribute importance, and uses PCA to map product positioning. It exports segment, coefficient, importance and positioning tables. Four clusters are a chosen demonstration setting, not a validated optimum.
 
 ## Project evidence
 
@@ -22,7 +22,7 @@ The submitted analysis covered **925 customers** and reported:
 - conjoint importance led by format at **44.5%** and price at **31.1%**;
 - a simulated **32.0%** share for the proposed concept.
 
-The included demonstration data reproduces the analytical workflow and keeps simulated preference outcomes distinct from realised sales performance.
+These are reported academic results, not reproduced totals from the synthetic implementation. In particular, the public script does not reproduce the 32.0% preference-share simulation. The synthetic ratings are generated from predefined attribute effects, so recovering those effects does not establish real consumer preferences.
 
 ![Synthetic segment profile](figures/rfm_segment_profile.png)
 
@@ -38,7 +38,6 @@ RFM customer value + four behavioural clusters
 target segment definition
       |
       +--> conjoint part-worths and attribute importance
-      +--> concept utility and share simulation
       `--> PCA competitive positioning
       |
       v
@@ -56,14 +55,14 @@ The analysis separates exploratory customer segments from predictive claims, kee
 | Path | Purpose |
 |---|---|
 | `R/generate_demo_data.R` | Synthetic transactions, conjoint responses and product profiles |
-| `R/run_analysis.R` | RFM, clustering, conjoint, simulation and PCA |
+| `R/run_analysis.R` | RFM, clustering, conjoint-style regression and PCA |
 | `outputs/` | Customer and product decision tables |
 | `figures/` | Segment and product visuals |
 | `tests/validate_results.R` | Grain and reconciliation checks |
 
 ## Limitations
 
-RFM clusters describe observed purchasing patterns; they do not prove future response. Conjoint utilities come from stated preferences and are sensitive to design and sample quality. The market-share output is a controlled preference simulation, not a commercial forecast.
+RFM clusters describe purchasing patterns; they do not prove future response. Conjoint utilities depend on attribute ranges, design and sample quality. The academic market-share figure is a preference scenario, not a sales forecast or an output of this public implementation. Cluster stability and out-of-sample validation remain development opportunities.
 
 ## Author
 
